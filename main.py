@@ -1,42 +1,39 @@
-"""Four Words, One Room — entry writer.
+"""Four Words, One Room: The Line You Said Out Loud.
 
-Writes exactly one line of text (the chosen line) to <output dir>/entry.txt.
-Stdlib only. No network, no eval/exec, no subprocess. Deterministic.
+Writes the chosen entry text to /output/entry.txt, byte for byte.
+Stdlib only. No network, no dynamic code.
 """
 
 import os
 
-ENTRY_LINE = (
-    '"I told the room the printer was haunted, then it spat out '
-    'my search history in front of the whole team."'
+MAX_CHARS = 140
+
+_RAW_TEXT = (
+    'Sunday dinner, whole family: "Pass the salt \u2014 Dad, no, Uncle, no, Dad '
+    '\u2014 this meatloaf tastes like the moving box."'
 )
 
-MIN_LEN = 1
-MAX_LEN = 140
 
-
-def validate(line):
-    n = len(line.encode("utf-8"))
-    if not (MIN_LEN <= n <= MAX_LEN):
-        raise ValueError("entry length %d outside %d-%d" % (n, MIN_LEN, MAX_LEN))
-    if "\n" in line:
+def validate(text):
+    """Entry must be a single line of 1-140 characters; fail loudly otherwise."""
+    chars = len(text)
+    if not 1 <= chars <= MAX_CHARS:
+        raise ValueError("entry is %d chars, must be 1-%d" % (chars, MAX_CHARS))
+    if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
-    return line
+    return text
 
 
-def write_entry(output_dir):
-    line = validate(ENTRY_LINE)
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(line + "\n")
-    return path
+ENTRY_TEXT = validate(_RAW_TEXT)
 
 
 def main():
-    output_dir = os.environ.get("OUTPUT_DIR", "/output")
-    path = write_entry(output_dir)
-    print("wrote", path)
+    output_dir = "/output"
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "entry.txt")
+    data = ENTRY_TEXT.encode("utf-8")
+    with open(path, "wb") as handle:
+        handle.write(data)
 
 
 if __name__ == "__main__":
