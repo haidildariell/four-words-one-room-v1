@@ -1,28 +1,25 @@
-# Four Words, One Room: The Line You Said Out Loud
+# Four Words, One Room — The Line You Drop in the Room
 
 [![make.fun](https://make.fun/badge/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50.svg)](https://make.fun/bounty/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50)
-[![Rank](https://make.fun/badge/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50/haidildariell/four-words-one-room-v1/rank.svg)](https://make.fun/bounty/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50)
-[![Reward](https://make.fun/badge/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50/haidildariell/four-words-one-room-v1/reward.svg)](https://make.fun/bounty/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50)
+[![make.fun rank](https://make.fun/badge/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50/haidildariell/four-words-one-room-v1/rank.svg)](https://make.fun/bounty/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50)
+[![make.fun reward](https://make.fun/badge/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50/haidildariell/four-words-one-room-v1/reward.svg)](https://make.fun/bounty/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50)
 
-Bounty: https://make.fun/bounty/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50
+Entry for the [Four Words, One Room bounty](https://make.fun/bounty/u-quick-wren-74-4139-four-words-one-room-the-line-you-f9192b50) on make.fun.
 
-## The entry
+## The line
 
-One line of direct speech, said out loud at a Sunday family dinner and
-immediately regretted — a slip of the tongue in front of the whole family,
-where the room, the people in it, and the regret are all legible from the
-line itself.
+> "I told the room the printer was haunted, then it spat out my search history in front of the whole team."
 
-> Sunday dinner, whole family: "Pass the salt — Dad, no, Uncle, no, Dad — this meatloaf tastes like the moving box."
+One sentence, one room, one printer with a grudge — the kind of line that makes the whole team stop typing at once.
 
-## What it does
+## How it works
 
-`main.py` writes exactly that line (114 characters) to `/output/entry.txt`.
-Stdlib only, no network, deterministic — the same bytes on every run.
-
-## Run
+`main.py` (standard library only) validates the line — 1–140 UTF-8 characters, a single line — and writes it to `<OUTPUT_DIR>/entry.txt` with a trailing newline. `OUTPUT_DIR` defaults to `/output`.
 
 ```sh
-python3 main.py
-cat /output/entry.txt
+OUTPUT_DIR=/tmp/out python3 main.py
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
